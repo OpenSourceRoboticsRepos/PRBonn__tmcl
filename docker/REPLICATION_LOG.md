@@ -145,7 +145,8 @@ sequences are simulated, not the recordings.
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2022/repos/PRBonn__tmcl
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/PRBonn__tmcl.git
+cd PRBonn__tmcl
 docker build --progress=plain -t osrr/prbonn__tmcl:demo .            # ~8 min (OpenCV 6 min, -j3)
 docker run --rm --name osrr_tmcl -e ROS_DOMAIN_ID=228 osrr/prbonn__tmcl:demo   # ~17 min
 # quick: docker run --rm -e NSEQ=3 -e PARTICLES=300 -e SKIP_TESTS=1 osrr/prbonn__tmcl:demo
