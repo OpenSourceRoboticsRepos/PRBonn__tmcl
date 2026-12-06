@@ -10,17 +10,17 @@ ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/demo/run_demo.sh, docker/demo/SynthTextMCL.cpp, docker/demo/TextRecoDemo.cpp, docker/demo/pub_image.py, docker/demo/CMakeLists.txt, docker/demo/cams/cam0-3.config
 base_image: osrf/ros:noetic-desktop-full
-gpu_required: no
+gpu_required: "no"
 data: bundled (GMapping floor map, room segmentation, text likelihood maps, test images) + downloaded text-spotting ONNX models (README Google Drive links, ~110 MB); recorded sequences not public -> simulated sequences
 demo: ncore GTests + CPU text spotting + ROS1 TextRecoNode smoke test + authors' NMCLEngine run with/without text cues on 2x10 simulated 200 s sequences (300/1000 particles)
 run_command: docker build --progress=plain -t osrr/prbonn__tmcl:demo . && docker run --rm --name osrr_tmcl -e ROS_DOMAIN_ID=228 osrr/prbonn__tmcl:demo
 result: partial
-result_detail: GTests 49/49 pass, CPU text spotting reads 'JAMES', ROS TextRecoNode publishes /text; simulated corridor (doors closed), 300 particles: MCL+Text converged 10/10, ATE 0.047 rad/0.42 m, ends localized 9/10 vs plain MCL 10/10 converged, ATE 0.94 rad/3.69 m, ends localized 3/10; authors' recorded data unavailable
+result_detail: "GTests 49/49 pass, CPU text spotting reads 'JAMES', ROS TextRecoNode publishes /text; simulated corridor (doors closed), 300 particles: MCL+Text converged 10/10, ATE 0.047 rad/0.42 m, ends localized 9/10 vs plain MCL 10/10 converged, ATE 0.94 rad/3.69 m, ends localized 3/10; authors' recorded data unavailable"
 fixes: OpenCV 4.5.5 built from source (Noetic has 4.2); -Wl,--no-as-needed for test/node links (OpenCV listed before static libs); generated ncore/data/text/textspotting.config with model paths; tests run from ncore/build (relative config paths); vision_opencv cloned and patched to OpenCV 4.5; libNRDL.a symlink to libNDL.a; camera configs with missing k/t fields
 image_size: 4.84 GB
 build_minutes: 8
 work_minutes: 40
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
